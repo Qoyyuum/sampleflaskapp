@@ -3,11 +3,12 @@ version: '3.8'
 services:
   web:
     build: .
-    ports:
-      - "5000:5000"
     environment:
       - FLASK_APP=app.py
       - FLASK_ENV=development
     volumes:
       - .:/app
     restart: unless-stopped
+    expose:
+      - "5000"
+    command: ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
